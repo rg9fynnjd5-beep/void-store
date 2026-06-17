@@ -1,0 +1,43 @@
+[
+  {
+    "id": "vx-stream-01",
+    "name": "NitroBoost Streaming Pack",
+    "description": "Instant-ready creator streaming toolkit: alerts, overlays, and account setup for clean neon broadcasts.",
+    "price": 29.99,
+    "category": "Streaming Services",
+    "image": "data:image/svg+xml;charset=utf-8,\n<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'>\n<defs>\n<linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>\n<stop offset='0' stop-color='%23A855F7' stop-opacity='0.95'/>\n<stop offset='1' stop-color='%237E22CE' stop-opacity='0.95'/>\n</linearGradient>\n</defs>\n<rect width='800' height='500' fill='%2305010A'/>\n<rect x='46' y='74' width='708' height='352' rx='28' fill='url(%23g)' opacity='0.18'/>\n<path d='M120 380 C 240 250, 320 420, 420 290 S 620 330, 690 220' stroke='%23C084FC' stroke-width='6' fill='none' opacity='0.75'/>\n<circle cx='210' cy='210' r='110' fill='%23A855F7' opacity='0.12'/>\n<text x='400' y='255' fill='%23C084FC' font-family='Arial' font-size='34' text-anchor='middle'>STREAM PACK</text>\n<text x='400' y='305' fill='%23A1A1AA' font-family='Arial' font-size='18' text-anchor='middle'>NitroBoost</text>\n</svg>"
+  },
+  {
+    "id": "vx-game-01",
+    "name": "Ranked Console Account (Season)",
+    "description": "Boosted ranked account with competitive stats and secure handoff instructions.",
+    "price": 79.0,
+    "category": "Gaming Accounts",
+    "image": "data:image/svg+xml;charset=utf-8,\n<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'>\n<defs>\n<linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>\n<stop offset='0' stop-color='%237E22CE' stop-opacity='0.95'/>\n<stop offset='1' stop-color='%23C084FC' stop-opacity='0.95'/>\n</linearGradient>\n</defs>\n<rect width='800' height='500' fill='%2305010A'/>\n<rect x='46' y='74' width='708' height='352' rx='28' fill='url(%23g)' opacity='0.18'/>\n<rect x='130' y='175' width='540' height='170' rx='18' fill='%23A855F7' opacity='0.10'/>\n<path d='M170 350 L 250 240 L 330 320 L 420 210 L 520 350' stroke='%23A855F7' stroke-width='5' fill='none' opacity='0.8'/>\n<text x='400' y='255' fill='%23C084FC' font-family='Arial' font-size='34' text-anchor='middle'>RANKED ACCOUNT</text>\n<text x='400' y='305' fill='%23A1A1AA' font-family='Arial' font-size='18' text-anchor='middle'>Season Ready</text>\n</svg>"
+  },
+  {
+    "id": "vx-svc-01",
+    "name": "Anti-Ban Growth Service",
+    "description": "Human-like acceleration for safe growth. Optimized pacing and support for a clean profile.",
+    "price": 49.99,
+    "category": "Digital Services",
+    "image": "data:image/svg+xml;charset=utf-8,\n<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'>\n<defs>\n<linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>\n<stop offset='0' stop-color='%23C084FC' stop-opacity='0.95'/>\n<stop offset='1' stop-color='%237E22CE' stop-opacity='0.95'/>\n</linearGradient>\n</defs>\n<rect width='800' height='500' fill='%2305010A'/>\n<rect x='46' y='74' width='708' height='352' rx='28' fill='url(%23g)' opacity='0.18'/>\n<path d='M220 320c60-120 140-170 240-160 60 6 110 40 140 95' stroke='%23C084FC' stroke-width='6' fill='none' opacity='0.8'/>\n<circle cx='610' cy='210' r='65' fill='%23A855F7' opacity='0.15'/>\n<text x='400' y='255' fill='%23C084FC' font-family='Arial' font-size='34' text-anchor='middle'>ANTI-BAN</text>\n<text x='400' y='305' fill='%23A1A1AA' font-family='Arial' font-size='18' text-anchor='middle'>Growth Service</text>\n</svg>"
+  },
+  {
+    "id": "vx-reseller-01",
+    "name": "Reseller Starter Tier",
+    "description": "Begin your sales cycle with ready templates, delivery scripts, and priority support.",
+    "price": 119.0,
+    "category": "Reseller Plans",
+    "image": "data:image/svg+xml;charset=utf-8,\n<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'>\n<defs>\n<linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>\n<stop offset='0' stop-color='%237E22CE' stop-opacity='0.95'/>\n<stop offset='1' stop-color='%23A855F7' stop-opacity='0.95'/>\n</linearGradient>\n</defs>\n<rect width='800' height='500' fill='%2305010A'/>\n<rect x='46' y='74' width='708' height='352' rx='28' fill='url(%23g)' opacity='0.18'/>\n<rect x='190' y='160' width='420' height='40' rx='12' fill='%23C084FC' opacity='0.16'/>\n<rect x='150' y='220' width='500' height='150' rx='18' fill='%23A855F7' opacity='0.08'/>\n<text x='400' y='255' fill='%23C084FC' font-family='Arial' font-size='34' text-anchor='middle'>RESELLER</text>\n<text x='400' y='305' fill='%23A1A1AA' font-family='Arial' font-size='18' text-anchor='middle'>Starter Tier</text>\n</svg>"
+  },
+  {
+    "id": "vx-smm-01",
+    "name": "SMM Accelerator Bundle",
+    "description": "Social Media Marketing package focused on consistency, engagement, and clean reporting.",
+    "price": 64.5,
+    "category": "SMM Services",
+    "image": "data:image/svg+xml;charset=utf-8,\n<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'>\n<defs>\n<linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>\n<stop offset='0' stop-color='%23A855F7' stop-opacity='0.95'/>\n<stop offset='1' stop-color='%237E22CE' stop-opacity='0.95'/>\n</linearGradient>\n</defs>\n<rect width='800' height='500' fill='%2305010A'/>\n<rect x='46' y='74' width='708' height='352' rx='28' fill='url(%23g)' opacity='0.18'/>\n<circle cx='250' cy='220' r='110' fill='%23C084FC' opacity='0.10'/>\n<circle cx='550' cy='280' r='120' fill='%237E22CE' opacity='0.10'/>\n<path d='M220 340 L 260 300 L 320 360 L 410 270 L 470 330 L 560 240' stroke='%23C084FC' stroke-width='6' fill='none' opacity='0.78'/>\n<text x='400' y='255' fill='%23C084FC' font-family='Arial' font-size='34' text-anchor='middle'>SMM BUNDLE</text>\n<text x='400' y='305' fill='%23A1A1AA' font-family='Arial' font-size='18' text-anchor='middle'>Accelerator</text>\n</svg>"
+  }
+]
+
