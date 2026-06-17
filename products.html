@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VOID STORE — Products</title>
+  <meta name="description" content="Browse VOID STORE products with live search and category filters. Premium digital marketplace for accounts, services, and reseller plans." />
+  <meta name="keywords" content="VOID STORE, products, accounts, streaming services, gaming accounts, reseller plans, SMM services" />
+  <meta name="robots" content="index,follow" />
+
+  <meta property="og:title" content="VOID STORE — Products" />
+  <meta property="og:description" content="Browse accounts, digital services, and reseller plans. Live search + category filters." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='20%25'%3E%3Cstop offset='0%25' stop-color='%23C084FC'/%3E%3Cstop offset='70%25' stop-color='%237E22CE'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='%2305010A'/%3E%3Ccircle cx='24' cy='20' r='16' fill='url(%23g)' opacity='0.9'/%3E%3Cpath d='M10 48 C 20 30, 34 58, 54 28' stroke='%23A855F7' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            neon: '0 0 30px rgba(168, 85, 247, 0.35), 0 0 60px rgba(126, 34, 206, 0.25)'
+          },
+          keyframes: {
+            floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+            shimmer: { '0%': { backgroundPosition: '0% 50%' }, '100%': { backgroundPosition: '100% 50%' } }
+          },
+          animation: {
+            floaty: 'floaty 6s ease-in-out infinite',
+            shimmer: 'shimmer 2.6s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body class="min-h-screen overflow-x-hidden">
+  <div id="app-loading" class="fixed inset-0 z-[999] bg-[#05010A] transition-opacity duration-400">
+    <div class="h-full w-full flex items-center justify-center">
+      <div class="text-center">
+        <div class="mx-auto w-16 h-16 rounded-2xl glass glow-border flex items-center justify-center">
+          <div class="w-4 h-4 rounded-full bg-[var(--primary-light)] shadow-neon"></div>
+        </div>
+        <div class="mt-4 neon-text font-semibold">Booting VOID…</div>
+        <div class="mt-2 text-sm text-[var(--text-muted)]">Loading products</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div id="void-particles" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mt-3">
+          <nav class="glass backdrop-blur-xl rounded-2xl border border-white/10">
+            <div class="px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+              <a href="./index.html" class="flex items-center gap-3" aria-label="VOID STORE home">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[rgba(168,85,247,0.35)] to-[rgba(126,34,206,0.35)] border border-white/10 flex items-center justify-center">
+                  <span class="text-lg font-black neon-text">V</span>
+                </div>
+                <div class="leading-tight">
+                  <div class="font-black tracking-widest text-sm text-white/90">VOID</div>
+                  <div class="font-bold neon-text text-base">STORE</div>
+                </div>
+              </a>
+
+              <div class="hidden md:flex items-center gap-6">
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./faq.html">FAQ</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./contact.html">Contact</a>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="hidden sm:inline-flex btn-neon rounded-xl px-4 py-2 text-sm font-semibold" data-discord>
+                  Discord
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden btn-neon rounded-xl p-2" aria-expanded="false" aria-controls="mobile-menu">
+                  <span class="sr-only">Open menu</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 18h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+              <div class="flex flex-col gap-3">
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./faq.html">FAQ</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./contact.html">Contact</a>
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon rounded-xl px-4 py-2 text-sm font-semibold">
+                  Discord Support
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16">
+      <section class="pt-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8" data-reveal>
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-[var(--text-muted)] backdrop-blur">
+              Live catalog • Search + filters • Instant preview
+            </div>
+            <h1 class="mt-4 text-3xl sm:text-4xl font-black neon-text">Products</h1>
+            <p class="mt-3 text-[var(--text-muted)]">Load from <span class="text-white">/data/products.json</span>. Fast, responsive, and Lighthouse-friendly.</p>
+          </div>
+
+          <div class="lg:col-span-4" data-reveal>
+            <div class="glass glow-border rounded-2xl p-4">
+              <label class="text-xs text-[var(--text-muted)]">Search</label>
+              <input id="search-input" type="search" placeholder="Type product name..." class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-[rgba(168,85,247,0.7)]" />
+
+              <label class="mt-4 block text-xs text-[var(--text-muted)]">Category</label>
+              <select id="category-select" class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-[rgba(192,132,252,0.7)]">
+                <option value="All">All</option>
+              </select>
+
+              <div class="mt-4 text-xs text-[var(--text-muted)]">Tip: Use search for instant filtering.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10" data-reveal>
+        <div class="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <div class="text-xs text-[var(--text-muted)]">Catalog</div>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-black neon-text">Discover your next drop</h2>
+          </div>
+        </div>
+
+        <div id="products-grid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid md:grid-cols-3 gap-8">
