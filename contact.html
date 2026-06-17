@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VOID STORE — Contact</title>
+  <meta name="description" content="Contact VOID STORE: Discord support, Telegram, email, and a front-end contact form UI. Premium cyberpunk marketplace." />
+  <meta name="keywords" content="VOID STORE contact, Discord support, Telegram, email, contact form" />
+  <meta name="robots" content="index,follow" />
+
+  <meta property="og:title" content="VOID STORE — Contact" />
+  <meta property="og:description" content="Discord, Telegram, email, and contact form UI for VOID STORE." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='20%25'%3E%3Cstop offset='0%25' stop-color='%23C084FC'/%3E%3Cstop offset='70%25' stop-color='%237E22CE'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='%2305010A'/%3E%3Ccircle cx='24' cy='20' r='16' fill='url(%23g)' opacity='0.9'/%3E%3Cpath d='M10 48 C 20 30, 34 58, 54 28' stroke='%23A855F7' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            neon: '0 0 30px rgba(168, 85, 247, 0.35), 0 0 60px rgba(126, 34, 206, 0.25)'
+          },
+          keyframes: {
+            floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+            shimmer: { '0%': { backgroundPosition: '0% 50%' }, '100%': { backgroundPosition: '100% 50%' } }
+          },
+          animation: {
+            floaty: 'floaty 6s ease-in-out infinite',
+            shimmer: 'shimmer 2.6s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body class="min-h-screen overflow-x-hidden">
+  <div id="app-loading" class="fixed inset-0 z-[999] bg-[#05010A] transition-opacity duration-400">
+    <div class="h-full w-full flex items-center justify-center">
+      <div class="text-center">
+        <div class="mx-auto w-16 h-16 rounded-2xl glass glow-border flex items-center justify-center">
+          <div class="w-4 h-4 rounded-full bg-[var(--primary-light)] shadow-neon"></div>
+        </div>
+        <div class="mt-4 neon-text font-semibold">Booting VOID…</div>
+        <div class="mt-2 text-sm text-[var(--text-muted)]">Contact channels</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div id="void-particles" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mt-3">
+          <nav class="glass backdrop-blur-xl rounded-2xl border border-white/10">
+            <div class="px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+              <a href="./index.html" class="flex items-center gap-3" aria-label="VOID STORE home">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[rgba(168,85,247,0.35)] to-[rgba(126,34,206,0.35)] border border-white/10 flex items-center justify-center">
+                  <span class="text-lg font-black neon-text">V</span>
+                </div>
+                <div class="leading-tight">
+                  <div class="font-black tracking-widest text-sm text-white/90">VOID</div>
+                  <div class="font-bold neon-text text-base">STORE</div>
+                </div>
+              </a>
+
+              <div class="hidden md:flex items-center gap-6">
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./faq.html">FAQ</a>
+                <a class="text-sm text-white transition" href="./contact.html">Contact</a>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="hidden sm:inline-flex btn-neon rounded-xl px-4 py-2 text-sm font-semibold" data-discord>
+                  Discord
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden btn-neon rounded-xl p-2" aria-expanded="false" aria-controls="mobile-menu">
+                  <span class="sr-only">Open menu</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 18h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+              <div class="flex flex-col gap-3">
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./faq.html">FAQ</a>
+                <a class="text-sm text-white transition" href="./contact.html">Contact</a>
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon rounded-xl px-4 py-2 text-sm font-semibold">
+                  Discord Support
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16">
+      <section class="pt-6" data-reveal>
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-[var(--text-muted)] backdrop-blur">
+          Discord first • Fast support • Clear handoff
+        </div>
+        <h1 class="mt-4 text-3xl sm:text-4xl font-black neon-text">Contact</h1>
+        <p class="mt-3 text-[var(--text-muted)] max-w-2xl">
+          Choose your channel. Discord is highlighted for quickest responses.
+        </p>
+      </section>
+
+      <section class="mt-10" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Discord Support -->
+            <div class="glass glow-border rounded-3xl p-6 reveal" data-reveal>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-xs text-[var(--text-muted)]">Discord Support</div>
+                  <h2 class="mt-2 text-2xl font-black neon-text">Join the VOID Discord</h2>
+                  <p class="mt-3 text-[var(--text-muted)]">
+                    Fast replies and guided onboarding. Include your order details and what you need.
+                  </p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                  <svg xmlns="http://www.w.w3.org/2000/svg" class="h-6 w-6 text-[var(--primary-light)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6c-1.4-1-3.1-1.6-5-1.8l-.7 1.4c-2-.3-4-.3-6 0L7 4.2C5.1 4.4 3.4 5 2 6c-2 6-2 12 0 18 1.5 1 3.2 1.7 5 1.9l.7-1.4c2 .3 4 .3 6 0l.7 1.4c1.8-.2 3.5-.9 5-1.9 2-6 2-12 0-18Z" />
+                    <path d="M9.5 14.2c.6.6 1.4.9 2.5.9s1.9-.3 2.5-.9" />
+                    <path d="M9 10h.01" />
+                    <path d="M15 10h.01" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon rounded-2xl px-5 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2">
+                  Open Discord
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+                <a href="./faq.html" class="glass rounded-2xl px-5 py-3 text-sm font-semibold border border-white/10 text-center">Read FAQ</a>
+              </div>
+            </div>
+
+            <!-- Telegram & Email cards -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="glass glow-border rounded-2xl p-5 reveal" data-reveal>
+                <div class="text-xs text-[var(--text-muted)]">Telegram</div>
+                <div class="mt-2 font-bold neon-text">t.me/VOIDSTORE</div>
+                <p class="mt-2 text-sm text-[var(--text-muted)]">For updates and quick questions.</p>
+                <a href="https://t.me/VOIDSTORE" target="_blank" rel="noopener" class="btn-neon mt-4 rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center justify-center">Open Telegram</a>
+              </div>
+              <div class="glass glow-border rounded-2xl p-5 reveal" data-reveal>
+                <div class="text-xs text-[var(--text-muted)]">Email</div>
+                <div class="mt-2 font-bold neon-text">support@voidstore.example</div>
+                <p class="mt-2 text-sm text-[var(--text-muted)]">Send details for slower but structured support.</p>
+                <a href="mailto:support@voidstore.example" class="btn-neon mt-4 rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center justify-center">Email Us</a>
+              </div>
+            </div>
+
+            <!-- Contact Form UI -->
+            <div class="glass glow-border rounded-3xl p-6 reveal" data-reveal>
+              <div class="text-xs text-[var(--text-muted)]">Contact Form</div>
+              <h2 class="mt-2 text-2xl font-black neon-text">Send a message (demo UI)</h2>
+              <p class="mt-3 text-[var(--text-muted)]">
+                Front-end only. This will display a copyable payload and provide a Discord action.
+              </p>
+
+              <form id="contact-form" class="mt-6 space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-xs text-[var(--text-muted)]" for="contact-name">Name *</label>
+                    <input id="contact-name" type="text" class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-[rgba(168,85,247,0.7)]" placeholder="Your name" />
+                  </div>
+                  <div>
+                    <label class="text-xs text-[var(--text-muted)]" for="contact-email">Email *</label>
+                    <input id="contact-email" type="email" class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-[rgba(168,85,247,0.7)]" placeholder="you@example.com" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-xs text-[var(--text-muted)]" for="contact-subject">Subject</label>
+                  <input id="contact-subject" type="text" class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-[rgba(192,132,252,0.7)]" placeholder="What do you need help with?" />
+                </div>
+
+                <div>
+                  <label class="text-xs text-[var(--text-muted)]" for="contact-message">Message *</label>
+                  <textarea id="contact-message" class="mt-2 w-full h-36 resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm outline-none focus:border-[rgba(168,85,247,0.7)]" placeholder="Include order details (if any), and a short description." ></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+                  <button type="submit" class="btn-neon rounded-2xl px-5 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2">
+                    <span>Queue Message</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                  <div id="contact-form-status" class="text-sm text-[var(--text-muted)]"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <aside class="space-y-4">
+              <div class="glass rounded-3xl p-6 glow-border reveal" data-reveal>
+                <div class="text-xs text-[var(--text-muted)]">Quick checklist</div>
+                <h3 class="mt-2 text-xl font-black neon-text">Before you message</h3>
+                <ul class="mt-4 space-y-3 text-sm text-[var(--text-muted)]">
+                  <li class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[var(--primary-light)] shadow-neon"></span> Include your order ID or product name</li>
+                  <li class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[var(--primary)] shadow-neon"></span> Mention platform + requirements</li>
+                  <li class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[var(--primary-dark)] shadow-neon"></span> Describe what outcome you need</li>
+                </ul>
+              </div>
+
+              <div class="glass glow-border rounded-3xl p-6 card-hover reveal" data-reveal>
+                <div class="text-xs text-[var(--text-muted)]">Support SLA</div>
+                <h3 class="mt-2 text-xl font-black neon-text">Discord-first pipeline</h3>
+                <p class="mt-3 text-sm text-[var(--text-muted)]">
+                  This UI is demo-only. In production, you can wire this to your real support flow.
+                </p>
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon mt-4 rounded-2xl px-4 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2">
+                  Discord Support
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[rgba(168,85,247,0.35)] to-[rgba(126,34,206,0.35)] border border-white/10 flex items-center justify-center">
+                <span class="text-lg font-black neon-text">V</span>
+              </div>
+              <div>
+                <div class="font-black tracking-widest text-sm text-white/90">VOID</div>
+                <div class="font-bold neon-text text-base">STORE</div>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-[var(--text-muted)]">Premium cyberpunk digital marketplace for accounts, services, and reseller plans.</p>
+          </div>
+
+          <div class="md:justify-self-center">
+            <div class="text-sm font-semibold">Navigation</div>
+            <ul class="mt-3 space-y-2">
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a></li>
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a></li>
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a></li>
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./faq.html">FAQ</a></li>
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-sm font-semibold">Discord & Links</div>
+            <div class="mt-3 flex flex-col gap-2">
+              <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center justify-center" data-discord>
+                Discord Support
+              </a>
+              <a href="#" class="glass rounded-xl px-4 py-2 text-sm font-semibold border border-white/10 text-center">GitHub</a>
+            </div>
+            <div class="mt-3 text-xs text-[var(--text-muted)]">© 2026 VOID STORE</div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-[var(--text-muted)]">Terms • Privacy • Contact</div>
+          <div class="text-xs text-[var(--text-muted)]">Optimized for Lighthouse + mobile</div>
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="discord-float fixed bottom-5 right-5 z-50 rounded-2xl btn-neon px-4 py-3 text-sm font-semibold inline-flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6c-1.4-1-3.1-1.6-5-1.8l-.7 1.4c-2-.3-4-.3-6 0L7 4.2C5.1 4.4 3.4 5 2 6c-2 6-2 12 0 18 1.5 1 3.2 1.7 5 1.9l.7-1.4c2 .3 4 .3 6 0l.7 1.4c1.8-.2 3.5-.9 5-1.9 2-6 2-12 0-18Z" />
+        <path d="M9.5 14.2c.6.6 1.4.9 2.5.9s1.9-.3 2.5-.9" />
+        <path d="M9 10h.01" />
+        <path d="M15 10h.01" />
+      </svg>
+      <span>Discord</span>
+    </a>
+
+    <button id="scroll-top" class="fixed bottom-24 right-5 z-50 opacity-0 pointer-events-none transition opacity-200 btn-neon rounded-2xl p-3" aria-label="Scroll to top">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="buy-modal" class="hidden fixed inset-0 z-[100] items-center justify-center">
+    <div id="buy-modal-overlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="relative w-[92vw] max-w-lg glass glow-border rounded-2xl p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-xs text-[var(--text-muted)]">Checkout</div>
+          <h3 id="buy-modal-title" class="neon-text text-xl font-bold">Product</h3>
+        </div>
+        <button id="buy-modal-close" class="btn-neon rounded-xl px-3 py-2 text-sm font-semibold" aria-label="Close">Close</button>
+      </div>
+      <div id="buy-modal-body" class="mt-3 text-sm"></div>
+    </div>
+  </div>
+
+  <script src="./assets/js/main.js"></script>
+
+  <script>
+    (function(){
+      const canvasHost = document.getElementById('void-particles');
+      if(!canvasHost) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+
+      const canvas = document.createElement('canvas');
+      canvas.setAttribute('aria-hidden','true');
+      canvas.style.width='100%';
+      canvas.style.height='100%';
+      canvasHost.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+
+      let raf = 0;
+      const particles = [];
+      const count = reduce ? 18 : 60;
+
+      function w(){ return canvasHost.clientWidth; }
+      function h(){ return canvasHost.clientHeight; }
+
+      function resize(){
+        canvas.width = Math.floor(w()*dpr);
+        canvas.height = Math.floor(h()*dpr);
+      }
+
+      function rand(min,max){ return Math.random()*(max-min)+min; }
+
+      function init(){
+        particles.length = 0;
+        const W = canvas.width, H = canvas.height;
+        for(let i=0;i<count;i++){
+          particles.push({
+            x: rand(0,W),
+            y: rand(0,H),
+            r: rand(1.1,2.4)*dpr,
+            vx: rand(-0.25,0.25)*dpr,
+            vy: rand(-0.2,0.22)*dpr,
+            a: rand(0.15,0.55),
+            hue: rand(255,295)
+          });
+        }
+      }
+
+      function draw(){
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0,0,W,H);
+
+        for(const p of particles){
+          p.x += p.vx;
+          p.y += p.vy;
+          if(p.x < -20) p.x = W+20;
+          if(p.x > W+20) p.x = -20;
+          if(p.y < -20) p.y = H+20;
+          if(p.y > H+20) p.y = -20;
+
+          ctx.beginPath();
+          ctx.fillStyle = `hsla(${p.hue}, 90%, 70%, ${p.a})`;
+          ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fill();
+        }
+
+        for(let i=0;i<particles.length;i++){
+          for(let j=i+1;j<particles.length;j++){
+            const a = particles[i], b = particles[j];
+            const dx = a.x-b.x, dy = a.y-b.y;
+            const dist = Math.sqrt(dx*dx+dy*dy);
+            if(dist < 120*dpr){
+              const alpha = (1 - dist/(120*dpr)) * 0.20;
+              ctx.strokeStyle = `hsla(270, 90%, 70%, ${alpha})`;
+              ctx.lineWidth = 1*dpr;
+              ctx.beginPath();
+              ctx.moveTo(a.x,a.y);
+              ctx.lineTo(b.x,b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        raf = requestAnimationFrame(draw);
+      }
+
+      resize();
+      init();
+      if(!reduce) draw();
+      else { draw(); cancelAnimationFrame(raf); }
+
+      let t=0;
+      window.addEventListener('resize', ()=>{
+        clearTimeout(t);
+        t=setTimeout(()=>{ resize(); init(); draw(); },150);
+      }, { passive:true });
+    })();
+  </script>
+</body>
+</html>
+

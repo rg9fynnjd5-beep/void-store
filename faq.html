@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VOID STORE — FAQ</title>
+  <meta name="description" content="VOID STORE FAQ: how delivery works, support, refund policy, payment methods, and account safety. Premium cyberpunk digital marketplace." />
+  <meta name="keywords" content="VOID STORE FAQ, delivery, support, refund policy, payment methods, account safety" />
+  <meta name="robots" content="index,follow" />
+
+  <meta property="og:title" content="VOID STORE — FAQ" />
+  <meta property="og:description" content="Delivery, support, refunds, payments, and account safety FAQ." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='20%25'%3E%3Cstop offset='0%25' stop-color='%23C084FC'/%3E%3Cstop offset='70%25' stop-color='%237E22CE'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='%2305010A'/%3E%3Ccircle cx='24' cy='20' r='16' fill='url(%23g)' opacity='0.9'/%3E%3Cpath d='M10 48 C 20 30, 34 58, 54 28' stroke='%23A855F7' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            neon: '0 0 30px rgba(168, 85, 247, 0.35), 0 0 60px rgba(126, 34, 206, 0.25)'
+          },
+          keyframes: {
+            floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } }
+          },
+          animation: {
+            floaty: 'floaty 6s ease-in-out infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body class="min-h-screen overflow-x-hidden">
+  <div id="app-loading" class="fixed inset-0 z-[999] bg-[#05010A] transition-opacity duration-400">
+    <div class="h-full w-full flex items-center justify-center">
+      <div class="text-center">
+        <div class="mx-auto w-16 h-16 rounded-2xl glass glow-border flex items-center justify-center">
+          <div class="w-4 h-4 rounded-full bg-[var(--primary-light)] shadow-neon"></div>
+        </div>
+        <div class="mt-4 neon-text font-semibold">Booting VOID…</div>
+        <div class="mt-2 text-sm text-[var(--text-muted)]">Loading FAQ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div id="void-particles" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mt-3">
+          <nav class="glass backdrop-blur-xl rounded-2xl border border-white/10">
+            <div class="px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+              <a href="./index.html" class="flex items-center gap-3" aria-label="VOID STORE home">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[rgba(168,85,247,0.35)] to-[rgba(126,34,206,0.35)] border border-white/10 flex items-center justify-center">
+                  <span class="text-lg font-black neon-text">V</span>
+                </div>
+                <div class="leading-tight">
+                  <div class="font-black tracking-widest text-sm text-white/90">VOID</div>
+                  <div class="font-bold neon-text text-base">STORE</div>
+                </div>
+              </a>
+
+              <div class="hidden md:flex items-center gap-6">
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a>
+                <a class="text-sm text-white transition" href="./faq.html">FAQ</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./contact.html">Contact</a>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="hidden sm:inline-flex btn-neon rounded-xl px-4 py-2 text-sm font-semibold" data-discord>
+                  Discord
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden btn-neon rounded-xl p-2" aria-expanded="false" aria-controls="mobile-menu">
+                  <span class="sr-only">Open menu</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 18h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+              <div class="flex flex-col gap-3">
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a>
+                <a class="text-sm text-white hover:text-white transition" href="./faq.html">FAQ</a>
+                <a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./contact.html">Contact</a>
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon rounded-xl px-4 py-2 text-sm font-semibold">
+                  Discord Support
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16">
+      <section class="pt-6" data-reveal>
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-[var(--text-muted)] backdrop-blur">
+          Smooth delivery • Fast support • Clear answers
+        </div>
+        <h1 class="mt-4 text-3xl sm:text-4xl font-black neon-text">Frequently Asked Questions</h1>
+        <p class="mt-3 text-[var(--text-muted)] max-w-2xl">
+          Everything you need for a clean VOID STORE experience.
+        </p>
+      </section>
+
+      <section class="mt-10" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8">
+            <div class="glass glow-border rounded-2xl p-6">
+              <div class="text-xs text-[var(--text-muted)]">FAQ</div>
+              <h2 class="mt-2 text-2xl font-black neon-text">Quick answers</h2>
+
+              <div class="mt-6 space-y-3" data-accordion>
+                <!-- Item 1 -->
+                <div class="glass rounded-xl p-4 border border-white/10" data-accordion-item>
+                  <button class="w-full text-left flex items-center justify-between gap-3" data-accordion-button aria-expanded="false">
+                    <span class="font-semibold">How delivery works?</span>
+                    <svg class="h-5 w-5 text-[var(--primary-light)] transition-transform" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <div class="mt-3 text-sm text-[var(--text-muted)] leading-relaxed" data-accordion-panel>
+                    Orders are delivered instantly via secure handoff steps. You’ll receive clear instructions tailored to your chosen product or service.
+                  </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="glass rounded-xl p-4 border border-white/10" data-accordion-item>
+                  <button class="w-full text-left flex items-center justify-between gap-3" data-accordion-button aria-expanded="false">
+                    <span class="font-semibold">How support works?</span>
+                    <svg class="h-5 w-5 text-[var(--primary-light)] transition-transform" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <div class="mt-3 text-sm text-[var(--text-muted)] leading-relaxed" data-accordion-panel>
+                    Support is routed through Discord for fast response. When you contact us, include your order details and a short description of what you need.
+                  </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="glass rounded-xl p-4 border border-white/10" data-accordion-item>
+                  <button class="w-full text-left flex items-center justify-between gap-3" data-accordion-button aria-expanded="false">
+                    <span class="font-semibold">Refund policy?</span>
+                    <svg class="h-5 w-5 text-[var(--primary-light)] transition-transform" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <div class="mt-3 text-sm text-[var(--text-muted)] leading-relaxed" data-accordion-panel>
+                    This site is front-end only and does not process payments. In a real deployment, refund policy would be displayed here clearly and transparently.
+                  </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="glass rounded-xl p-4 border border-white/10" data-accordion-item>
+                  <button class="w-full text-left flex items-center justify-between gap-3" data-accordion-button aria-expanded="false">
+                    <span class="font-semibold">Payment methods?</span>
+                    <svg class="h-5 w-5 text-[var(--primary-light)] transition-transform" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <div class="mt-3 text-sm text-[var(--text-muted)] leading-relaxed" data-accordion-panel>
+                    No payments are handled on this demo. Integrations can be added later while keeping this UI unchanged.
+                  </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="glass rounded-xl p-4 border border-white/10" data-accordion-item>
+                  <button class="w-full text-left flex items-center justify-between gap-3" data-accordion-button aria-expanded="false">
+                    <span class="font-semibold">Account safety?</span>
+                    <svg class="h-5 w-5 text-[var(--primary-light)] transition-transform" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <div class="mt-3 text-sm text-[var(--text-muted)] leading-relaxed" data-accordion-panel>
+                    We focus on safe handoffs, step-by-step guidance, and clear communication. Always verify access and follow delivery instructions.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <aside class="space-y-4">
+              <div class="glass glow-border rounded-2xl p-6 reveal" data-reveal>
+                <div class="text-xs text-[var(--text-muted)]">Need help now?</div>
+                <div class="mt-2 font-bold text-lg neon-text">Discord Support</div>
+                <div class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
+                  Fast responses. Clear delivery guidance. Friendly community.
+                </div>
+                <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon rounded-2xl mt-4 px-4 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2">
+                  <span>Open Discord</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="glass rounded-2xl p-6 glow-border card-hover reveal" data-reveal>
+                <div class="text-xs text-[var(--text-muted)]">What you can expect</div>
+                <ul class="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
+                  <li class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[var(--primary-light)] shadow-neon"></span> Neon-fast delivery windows</li>
+                  <li class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[var(--primary)] shadow-neon"></span> Step-by-step handoff instructions</li>
+                  <li class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-[var(--primary-dark)] shadow-neon"></span> Clear support pipeline</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[rgba(168,85,247,0.35)] to-[rgba(126,34,206,0.35)] border border-white/10 flex items-center justify-center">
+                <span class="text-lg font-black neon-text">V</span>
+              </div>
+              <div>
+                <div class="font-black tracking-widest text-sm text-white/90">VOID</div>
+                <div class="font-bold neon-text text-base">STORE</div>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-[var(--text-muted)]">Premium cyberpunk digital marketplace for accounts, services, and reseller plans.</p>
+          </div>
+
+          <div class="md:justify-self-center">
+            <div class="text-sm font-semibold">Navigation</div>
+            <ul class="mt-3 space-y-2">
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./index.html">Home</a></li>
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./products.html">Products</a></li>
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./services.html">Services</a></li>
+              <li><a class="text-sm text-white transition" href="./faq.html">FAQ</a></li>
+              <li><a class="text-sm text-[var(--text-muted)] hover:text-white transition" href="./contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-sm font-semibold">Discord & Links</div>
+            <div class="mt-3 flex flex-col gap-2">
+              <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="btn-neon rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center justify-center" data-discord>
+                Discord Support
+              </a>
+              <a href="#" class="glass rounded-xl px-4 py-2 text-sm font-semibold border border-white/10 text-center">GitHub</a>
+            </div>
+            <div class="mt-3 text-xs text-[var(--text-muted)]">© 2026 VOID STORE</div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-[var(--text-muted)]">Terms • Privacy • Contact</div>
+          <div class="text-xs text-[var(--text-muted)]">Optimized for Lighthouse + mobile</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <a href="https://discord.gg/PJMxVDtaJY" target="_blank" rel="noopener" class="discord-float fixed bottom-5 right-5 z-50 rounded-2xl btn-neon px-4 py-3 text-sm font-semibold inline-flex items-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6c-1.4-1-3.1-1.6-5-1.8l-.7 1.4c-2-.3-4-.3-6 0L7 4.2C5.1 4.4 3.4 5 2 6c-2 6-2 12 0 18 1.5 1 3.2 1.7 5 1.9l.7-1.4c2 .3 4 .3 6 0l.7 1.4c1.8-.2 3.5-.9 5-1.9 2-6 2-12 0-18Z" />
+      <path d="M9.5 14.2c.6.6 1.4.9 2.5.9s1.9-.3 2.5-.9" />
+      <path d="M9 10h.01" />
+      <path d="M15 10h.01" />
+    </svg>
+    <span>Discord</span>
+  </a>
+
+  <button id="scroll-top" class="fixed bottom-24 right-5 z-50 opacity-0 pointer-events-none transition opacity-200 btn-neon rounded-2xl p-3" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="./assets/js/main.js"></script>
+
+  <script>
+    (function(){
+      const canvasHost = document.getElementById('void-particles');
+      if(!canvasHost) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+
+      const canvas = document.createElement('canvas');
+      canvas.setAttribute('aria-hidden','true');
+      canvas.style.width='100%';
+      canvas.style.height='100%';
+      canvasHost.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+
+      let raf = 0;
+      const particles = [];
+      const count = reduce ? 18 : 60;
+
+      function w(){ return canvasHost.clientWidth; }
+      function h(){ return canvasHost.clientHeight; }
+
+      function resize(){
+        canvas.width = Math.floor(w()*dpr);
+        canvas.height = Math.floor(h()*dpr);
+      }
+
+      function rand(min,max){ return Math.random()*(max-min)+min; }
+
+      function init(){
+        particles.length = 0;
+        const W = canvas.width, H = canvas.height;
+        for(let i=0;i<count;i++){
+          particles.push({
+            x: rand(0,W),
+            y: rand(0,H),
+            r: rand(1.1,2.4)*dpr,
+            vx: rand(-0.25,0.25)*dpr,
+            vy: rand(-0.2,0.22)*dpr,
+            a: rand(0.15,0.55),
+            hue: rand(255,295)
+          });
+        }
+      }
+
+      function draw(){
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0,0,W,H);
+
+        for(const p of particles){
+          p.x += p.vx;
+          p.y += p.vy;
+          if(p.x < -20) p.x = W+20;
+          if(p.x > W+20) p.x = -20;
+          if(p.y < -20) p.y = H+20;
+          if(p.y > H+20) p.y = -20;
+
+          ctx.beginPath();
+          ctx.fillStyle = `hsla(${p.hue}, 90%, 70%, ${p.a})`;
+          ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fill();
+        }
+
+        for(let i=0;i<particles.length;i++){
+          for(let j=i+1;j<particles.length;j++){
+            const a = particles[i], b = particles[j];
+            const dx = a.x-b.x, dy = a.y-b.y;
+            const dist = Math.sqrt(dx*dx+dy*dy);
+            if(dist < 120*dpr){
+              const alpha = (1 - dist/(120*dpr)) * 0.20;
+              ctx.strokeStyle = `hsla(270, 90%, 70%, ${alpha})`;
+              ctx.lineWidth = 1*dpr;
+              ctx.beginPath();
+              ctx.moveTo(a.x,a.y);
+              ctx.lineTo(b.x,b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        raf = requestAnimationFrame(draw);
+      }
+
+      resize();
+      init();
+      if(!reduce) draw();
+      else { draw(); cancelAnimationFrame(raf); }
+
+      let t=0;
+      window.addEventListener('resize', ()=>{
+        clearTimeout(t);
+        t=setTimeout(()=>{ resize(); init(); draw(); },150);
+      }, { passive:true });
+    })();
+  </script>
+</body>
+</html>
+
